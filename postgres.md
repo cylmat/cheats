@@ -5,8 +5,30 @@ psql -U postgres keycloak < ./data/keycloak/keycloak.pgsql
 ```
 
 ## Dump  
+
 ```
 pg_dump -U postgres keycloak > ./data/keycloak/keycloak.pgsql
+```
+
+dump SQL texte se restaure avec psql, tandis que pg_restore attend une archive créée dans un format tel que custom (pg_dump -Fc) ou tar (pg_dump -Ft
+```
+kubectl run pg-dump --rm -i --restart=Never \
+  --image=postgres:16 \
+  --env="PGPASSWORD=$PGPASSWORD" \
+  -- pg_dump -h "$PGHOST" -p "${PGPORT:-5432}" -U "$PGUSER" \
+-d "$PGDATABASE" -Ft "${PGDATABASE}.dump.tar"
+
+kubectl run pg-dump --rm -i --restart=Never \
+  --image=postgres:16 \
+  --env="PGPASSWORD=$PGPASSWORD" \
+  -- pg_dump -h "$PGHOST" -p "${PGPORT:-5432}" -U "$PGUSER" \
+  -d "$PGDATABASE" -Fp "${PGDATABASE}.dump.sql"
+
+# restaure text
+psql -h "$PGHOST" -p "${PGPORT:-5432}" -U "$PGUSER" -d "$PGDATABASE" -f "${PGDATABASE}.dump.sql"
+
+# restore tar
+psql -h "$PGHOST" -p "${PGPORT:-5432}" -U "$PGUSER" -d "$PGDATABASE" -f "${PGDATABASE}.dump.tar"
 ```
 
 ## Grant user
