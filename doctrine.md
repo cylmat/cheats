@@ -162,6 +162,16 @@ if ($notSubjectCodes) {
         }
 ```
 
+### hidden
+
+exclude select from returned results
+```
+->addSelect(
+   sprintf('(%s) AS HIDDEN membersCount',
+   $this->getMembersCountQueryBuilder()->getDQL()
+);
+```
+
 ### SSL
 
 ```
