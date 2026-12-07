@@ -19,6 +19,18 @@ WHERE iv.date_time_immutable >= '2026-11-01 00:00:00' AT TIME ZONE 'Europe/Paris
 AND iv.date_time_immutable < '2026-12-01 00:00:00' AT TIME ZONE 'Europe/Paris';
 ```
 
+## delete
+
+```
+DELETE
+FROM indicator_value_indicator_subject ivis2
+WHERE ivis2.indicator_value_id IN (
+  SELECT ivis.indicator_value_id FROM indicator_value iv
+  JOIN indicator_value_indicator_subject ivis ON ivis.indicator_value_id = iv.id
+  WHERE is2.indicator_subject_type_code = 'PRIVATE'
+)
+```
+
 ## Dump  
 
 ```
