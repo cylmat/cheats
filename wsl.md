@@ -1,5 +1,11 @@
 # wsl
 
+ref
+```
+\\wsl.localhost
+\\wsl$
+```
+
 ### shrink place
 
 ```
