@@ -1,5 +1,10 @@
-## cli Sql  
+# postgres
 
+playground
+- @https://www.crunchydata.com/developers/playground  
+- @https://www.crunchydata.com/developers/tutorials  
+
+cli Sql  
 ```
 psql -U postgres -c "CREATE DATABASE keycloak;";
 psql -U postgres keycloak < ./data/keycloak/keycloak.pgsql
@@ -49,6 +54,17 @@ psql -h "$PGHOST" -p "${PGPORT:-5432}" -U "$PGUSER" -d "$PGDATABASE" -f "${PGDAT
     ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO sites_u;
     GRANT ALL PRIVILEGES ON DATABASE sites_db TO site_u;
     GRANT ALL ON DATABASE sites_db TO sites_u;
+```
+
+## timezone
+
+```
+SELECT * FROM value iv
+WHERE date_time_immutable >= TIMESTAMP '2026-10-15 00:01:00' AT TIME ZONE 'Europe/Paris'
+AND date_time_immutable < TIMESTAMP '2026-10-15 00:01:10' AT TIME ZONE 'Europe/Paris'
+-- return
+-- 2026-10-15 00:01:09.000 +0200
+-- 2026-10-15 00:01:09.000 +0200
 ```
 
 ## WITH as a parallele select and JSON
@@ -128,5 +144,3 @@ WHERE full_path LIKE 'espace-Evo%'
 ORDER BY full_path, filename;
 ```
 
-@https://www.crunchydata.com/developers/playground  
-@https://www.crunchydata.com/developers/tutorials  
