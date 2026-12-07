@@ -1,0 +1,9 @@
+
+csv
+```
+sqlite3 ma_base.db ".import --csv fichier.csv ma_table"
+```
+
+```
+for f in incoming-waste*.csv; do\n  [ -e "$f" ] || { echo "Aucun fichier CSV trouvé"; break; }\n  table="${f%.csv}"\n  sqlite3 t-dechets.db ".import --csv --skip 1 \"$f\" \"$table\""\ndone
+```
