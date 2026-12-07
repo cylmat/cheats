@@ -131,6 +131,14 @@ $qb
 return $qb->addOrderBy('n.date', 'DESC');
 ```
 
+```
+ ->select('COUNT(DISTINCT memberUser.id)')
+    ->from(User::class, 'memberUser')
+    ->where(
+        $membersQueryBuilder->expr()->orX(
+            $membersQueryBuilder->expr()->exists($directContractQueryBuilder->getDQL()),
+```
+
 ### collection
 
  filter by subject NOT in collection
