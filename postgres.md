@@ -1,7 +1,17 @@
-## Sql  
+## cli Sql  
+
 ```
 psql -U postgres -c "CREATE DATABASE keycloak;";
 psql -U postgres keycloak < ./data/keycloak/keycloak.pgsql
+```
+
+## Cast
+
+```
+SELECT iv.date_time_immutable, DATE_TRUNC('month', iv.date_time_immutable, 'Europe/Paris' ) AS month_start
+FROM indicator_value AS iv
+WHERE iv.date_time_immutable >= '2026-11-01 00:00:00' AT TIME ZONE 'Europe/Paris'
+AND iv.date_time_immutable < '2026-12-01 00:00:00' AT TIME ZONE 'Europe/Paris';
 ```
 
 ## Dump  
