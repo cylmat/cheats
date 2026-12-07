@@ -1,10 +1,5 @@
 # MySql
 
-sqlite
-```
-sqlite3 ma_base.db ".import --csv fichier.csv ma_table"
-```
-
 ### Cli
 
 ```
